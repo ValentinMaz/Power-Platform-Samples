@@ -11,9 +11,7 @@ The **PPAC Reports Extractor** is a free Solution to automatically download Powe
 - **BillingDetailsPerEnvironment**: Copilot Studio billing consumption by environment
 - **FeatureDetailsPerResourcePerUser**: Copilot Studio credit consumption by resource, feature and end user
 
-> **Note:** The retired `MCSMessages` report has been replaced by the three Copilot Studio licensing reports above. They report credits and billing data, not messages. The solution no longer writes to the old `CopilotStudio/Messages` folder.
-
-> **Personal data:** the **FeatureDetailsPerResourcePerUser** files contain end-user identifiers (Microsoft Entra object IDs). Limit access to the SharePoint folder, and to the Power BI report, to the people allowed to see user-level licensing data.
+> **Note:** The `MCSMessages` report of earlier versions has been replaced by the three Copilot Studio licensing reports above. They report credits and billing data, not messages. The solution no longer writes to the old `CopilotStudio/Messages` folder.
 
 More information about this solution can be found on this blog post: https://www.powertricks.io/automatically-download-tenant-reports 
 
@@ -128,14 +126,15 @@ More information: [Use Azure Key Vault secrets in environment variables](https:/
 The daily requestor then runs every night on its own.
 
 ## Upgrade from an earlier version
-Versions before December 2026 requested the Copilot Studio reports through the Power Platform for Admins V2 connector. From this version, they are requested as an app registration, and a third Copilot Studio report, **FeatureDetailsPerResourcePerUser**, is added. To upgrade:
+The previous release (`2026_05_27`, now in the *OlderVersions* folder) downloaded a single Copilot Studio report, **MCSMessages**, from the licensing API with the tenant administrator's connection, and saved it to `CopilotStudio/Messages`. From this version, that report is replaced by the three Copilot Studio licensing reports, which are requested as an app registration. The daily requestor also changes: instead of one day, a fixed number of days ago (**PpacReportsNumberSoonestReport**), it now downloads a rolling window ending yesterday. To upgrade:
 1. Do steps 1 to 3 of the installation (app registration, Power Platform reader role, Key Vault secret).
 2. Import the new package over the existing solution (as an upgrade, for the managed package).
 3. When prompted, create the **PpacReports - Dataverse** connection, and enter **PpacReportsClientId** and **PpacReportsClientSecret**. Check that **PpacReportsTenantId** is set. Your other connections and values are kept.
-4. Check that the flows are **On**, then follow *Check the installation* above. The `CopilotStudio/FeatureDetailsPerResourcePerUser` folder is created on the first run.
-5. Open the app **PpaReports - Manual Request** once in Power Apps Studio if the receipt buttons don't appear, refresh the **Manual Data Load Requestor** flow in its Data pane, then save and publish.
-6. The connection references **PpacReports - PP For Admins v2** and **PpacReports - PP For Admins** are no longer in the solution, and no flow uses them. An upgrade may leave them in your environment; you can delete them and their connections.
-7. Replace your Power BI report with the new template (see *The Power BI Template* below).
+4. Check the two new environment variables, **PpacReportsNumberConsumptionDays** (default 10) and **PpacReportsNumberCopilotCreditDays** (default 30). **PpacReportsNumberSoonestReport** is no longer used.
+5. Check that the flows are **On**, then follow *Check the installation* above. The three `CopilotStudio/...` report folders are created on the first run. Nothing more is written to `CopilotStudio/Messages`; its existing files are kept.
+6. Open the app **PpaReports - Manual Request** once in Power Apps Studio if the receipt buttons don't appear, refresh the **Manual Data Load Requestor** flow in its Data pane, then save and publish.
+7. The connection reference **PpacReports - PP For Admins** and the environment variable **PpacReportsNumberSoonestReport** are no longer in the solution, and no flow uses them. An upgrade may leave them in your environment; you can delete them, along with the connection.
+8. Replace your Power BI report with the new template (see *The Power BI Template* below). The previous template (v4-2) reads the retired `CopilotStudio/Messages` files.
 
 ## Renew the client secret
 Before the app registration's client secret expires, create a new one, and add it as a **new version** of the same Key Vault secret. Nothing changes in the solution, as long as the reference has no version in it. Then delete the old client secret from the app registration.
@@ -167,9 +166,9 @@ A template 'Daily Consumption Report v5.pbit' is provided to facilitate reportin
 - **Power Pages**: anonymous and authenticated billed usage by environment and month.
 - **Copilot - Billing**: capacity pack, pay-as-you-go and allocated Copilot credits, and the estimated pay-as-you-go cost, by environment.
 - **Copilot - Credits**: billed and non-billed Copilot credits by agent, with a chart you can break down by feature, agent, owner, channel or model.
-- **Copilot - Users** (new): Copilot credits by end user, from the **FeatureDetailsPerResourcePerUser** report: active users, credits per user, and the share of all credits that Microsoft traces to a user. Users are matched to the default environment's users on their Entra object ID; users not found there (guests, external or anonymous channel users) show as *Unresolved user*.
+- **Copilot - Users**: Copilot credits by end user, from the **FeatureDetailsPerResourcePerUser** report: active users, credits per user, and the share of all credits that Microsoft traces to a user. Users are matched to the default environment's users on their Entra object ID; users not found there (guests, external or anonymous channel users) show as *Unresolved user*.
 
-Older templates are kept in the *OlderVersions* folder.
+Compared with the previous template (v4-2), the **Power Pages**, **Copilot - Billing** and **Copilot - Users** pages are new, and **Copilot - Credits** replaces the **Copilot Studio Credits** page, which was based on the retired MCSMessages report. Older templates are kept in the *OlderVersions* folder.
 When opening it for the first time, you will be prompted to configure the below parameters:
 - **SPOSite**: the SharePoint site Url where the reports are saved
 - **SPOFolderPath**: the root folder path below the site, matching **PpacReportsSPFolderPath**
