@@ -1,10 +1,12 @@
 # Copilot Studio Monitor
 
-The **Copilot Studio Monitor** solution extends the CoE Starter Kit data model to surface detailed configuration and credits consumption for Copilot Studio agents (topics, tools, connectors, knowledge sources, autonomy flags, access/auth settings, harness type, etc.) in a structured, reportable way. It closes current visibility gaps while Microsoft further improves A365 for visibility.
+The **Copilot Studio Monitor** extends the CoE Starter Kit to collect how Copilot Studio agents are configured across the tenant: topics, tools, connectors, knowledge sources, autonomy, access and authentication settings, harness type, etc.
 
-Two Power BI template variants are available: a **core template** reporting on agent configuration, and a **"with Usage" template** that adds Copilot Credits consumption per agent, read from the Copilot Studio licensing reports saved by the [PPAC Reports Extractor](https://github.com/ValentinMaz/Power-Platform-Samples/tree/main/PPAC%20Reports%20Extractor). Both templates report on **harness adoption** (Standard vs. Microsoft Copilot, the Microsoft Copilot harness being generally available since August 2026), including tenant-wide use of features specific to the Microsoft Copilot harness such as skills and memory, and both have an **Agents Needing Attention** page listing the agents an admin should review, with the reason for each.
+It comes with two Power BI templates:
+- a **core template**, reporting on agent configuration
+- a **"with Usage" template**, which also reports Copilot Credits consumption per agent, from the Copilot Studio reports saved by the [PPAC Reports Extractor](https://github.com/ValentinMaz/Power-Platform-Samples/tree/main/PPAC%20Reports%20Extractor)
 
-More background, rationale and screenshots are in the related blog post: https://www.powertricks.io/copilot-studio-monitor
+Background and screenshots are in the blog post: https://www.powertricks.io/copilot-studio-monitor
 
 ![Copilot Studio Monitor Overview page](Screenshots/CSM_Overview_v4.png)
 
@@ -51,14 +53,14 @@ Since version 2026.12.21.1, the solution identifies each agent by its **bot ID a
 5. Open the new templates and fill in the parameters as in step 8 of the installation. The "with Usage" template has a new parameter, `SPOFolderPath`, and its SharePoint site parameter is now named `SPOSite`. Earlier versions of the solution and templates are in the `Archive` folder.
 
 ## Using the Power BI Report
-- Overview & drill-through pages let you navigate from aggregate visuals down to individual agent configuration. Every page shows the date the data was last refreshed.
-- The Overview page breaks down the agent population by harness type (Standard, Microsoft Copilot, and other types such as Copilot Chat or Customer Conversation) alongside other dimensions.
+- Drill-through goes from the summary pages down to a single agent's configuration. Every page shows when the data was last refreshed.
+- The Overview page counts agents by harness type (Standard, Microsoft Copilot, Copilot Chat, Customer Conversation), authentication, environment, connector and feature, including features of the Microsoft Copilot harness such as skills and memory.
 - The **Agents Needing Attention** page lists the agents with at least one of eight warning reasons: no authentication, maker credentials, orphaned, owner disabled, low moderation, HTTP actions, Computer Use, and unchanged for 180 days. Hover over a reason for its definition, and click the *by warning reason* chart to filter the agents (Ctrl+click to select several reasons; an agent matches any of them).
 
 ![Agents Needing Attention page](Screenshots/CSM_AgentsNeedingAttention.png)
 
-- The Access Configuration and Other AI Features pages show key counts at a glance (for example agents available in Microsoft 365 Copilot, open to anyone, autonomous, or with web search on).
-- Toggle inclusion/exclusion of SYSTEM-created agents to focus on user-created assets.
+- The Access Configuration and Other AI Features pages show counts of agents available in Microsoft 365 Copilot, open to anyone, autonomous, or with web search on.
+- A button includes or excludes agents created by SYSTEM.
 - Drill-through from any visual to the Agents table, then to a single Agent focus page listing related triggers, knowledge sources, tools, connectors, etc.
 - Use the report filters to narrow down by environment, maker, published state, agent or harness.
 - **"with Usage" template only:** the Usage page shows billed and non-billed Copilot Credits per agent over time, broken down by feature, tool, model or harness. It follows the report filters like every other page, so credits from deleted agents, SYSTEM-created agents and agents that aren't in the inventory are hidden by default. Clear those filters to compare totals with the Power Platform admin center or the PPAC Reports Extractor's own report. Credits from agents that aren't in the inventory are labelled `(unmatched)`.
