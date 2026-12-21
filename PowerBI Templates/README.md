@@ -2,7 +2,9 @@
 This folder contains the Power BI templates that I share with the community. Follow the instructions for the set up. If you face some challenges during the set up please create an issue in github directly.
 
 ## Daily Consumption Report.pbit
-![Chatbot Remover Screenshot](/PPAC%20Reports%20Extractor/Screenshots/daily-consumption-CopilotStudio.png)
+> **Note:** the template in this folder is an older version. The latest version, `Daily Consumption Report v5.pbit`, is in the [PPAC Reports Extractor](https://github.com/ValentinMaz/Power-Platform-Samples/tree/main/PPAC%20Reports%20Extractor) folder.
+
+![Daily Consumption Report - Copilot Credits page](/PPAC%20Reports%20Extractor/Screenshots/report-v5-copilot-credits.png)
 
 - Blog article with all details: [https://www.powertricks.io/automatically-download-tenant-reports/](https://www.powertricks.io/automatically-download-tenant-reports/)
 - Prerequisites:
